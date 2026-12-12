@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowBeauty | Keranjang</title>
+
+    <script>
+        if (!localStorage.getItem("glowbeauty-session")) {
+            window.location.replace("login.html");
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="auth.js" defer></script>
+    <script src="products.js" defer></script>
+    <script src="cart.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar container">
+
+        <a class="logo" href="index.html">
+            Glow<span>Beauty</span>.
+        </a>
+
+        <button class="menu-toggle">☰</button>
+
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="katalog.html">Katalog</a>
+            <a class="active" href="keranjang.html">
+                Keranjang <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <button class="logout-button">Logout</button>
+        </div>
+
+    </nav>
+</header>
+
+<main class="container page-main">
+
+    <div class="page-title">
+        <span class="eyebrow">YOUR SHOPPING BAG</span>
+        <h1>Keranjang Belanja</h1>
+        <p>Periksa kembali produk pilihanmu.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <section class="cart-panel">
+
+            <div class="panel-heading">
+                <h2>Produk Pilihanmu</h2>
+                <span id="cartItemLabel">0 produk</span>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <a class="back-link" href="katalog.html">
+                ← Lanjutkan Belanja
+            </a>
+
+        </section>
+
+        <aside class="summary-panel">
+
+            <h2>Ringkasan Pesanan</h2>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="subtotal">Rp0</strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Pengiriman</span>
+                <strong>Gratis</strong>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="grandTotal">Rp0</strong>
+            </div>
+
+            <p class="small-muted">
+                Biaya pengiriman pada simulasi ini gratis.
+            </p>
+
+            <button class="btn btn-primary btn-block"
+                    id="checkoutButton">
+                Lanjut ke Pemesanan
+            </button>
+
+        </aside>
+
+    </div>
+
+    <section class="order-section" id="orderSection">
+
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">ALMOST THERE</span>
+                <h2>Form Pemesanan</h2>
+            </div>
+        </div>
+
+        <form id="orderForm" novalidate>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="customerName">Nama Lengkap *</label>
+                    <input type="text" id="customerName"
+                           placeholder="Nama lengkap">
+                    <small class="error-message"></small>
+                </div>
+
+                <div class="form-field">
+                    <label for="customerPhone">Nomor WhatsApp *</label>
+                    <input type="tel" id="customerPhone"
+                           placeholder="081234567890">
+                    <small class="error-message"></small>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="customerAddress">Alamat Lengkap *</label>
+                    <textarea id="customerAddress" rows="3"
+                              placeholder="Masukkan alamat lengkap"></textarea>
+                    <small class="error-message"></small>
+                </div>
+
+                <div class="form-field full-field">
+                    <label for="paymentMethod">Metode Pembayaran *</label>
+                    <select id="paymentMethod">
+                        <option value="">Pilih pembayaran</option>
+                        <option value="Transfer Bank">Transfer Bank</option>
+                        <option value="COD">COD</option>
+                        <option value="E-Wallet">E-Wallet</option>
+                    </select>
+                    <small class="error-message"></small>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Buat Pesanan
+            </button>
+
+            <p class="form-note">
+                * Ini merupakan simulasi pemesanan untuk keperluan project.
+            </p>
+
+            <div id="orderMessage" class="order-message"
+                 role="status"></div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a class="logo" href="index.html">Glow<span>Beauty</span>.</a>
+        <p>© 2026 GlowBeauty Store.</p>
+        <a href="index.html">Kembali ke Beranda</a>
+    </div>
+</footer>
+
+<script>
+$(document).ready(function () {
+
+    $("#checkoutButton").click(function () {
+
+        if (getCart().length === 0) {
+            alert("Keranjang masih kosong!");
+            return;
+        }
+
+        $("#orderSection").slideDown(350);
+
+        $("html, body").animate({
+            scrollTop: $("#orderSection").offset().top - 20
+        }, 500);
+
+    });
+
+});
+</script>
+
+</body>
+</html>

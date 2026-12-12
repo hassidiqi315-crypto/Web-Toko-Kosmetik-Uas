@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowBeauty | Katalog</title>
+
+    <script>
+        if (!localStorage.getItem("glowbeauty-session")) {
+            window.location.replace("login.html");
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="auth.js" defer></script>
+    <script src="products.js" defer></script>
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar container">
+
+        <a class="logo" href="index.html">
+            Glow<span>Beauty</span>.
+        </a>
+
+        <button class="menu-toggle">☰</button>
+
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a class="active" href="katalog.html">Katalog</a>
+            <a href="keranjang.html">
+                Keranjang <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <button class="logout-button">Logout</button>
+        </div>
+
+    </nav>
+</header>
+
+<main class="container page-main">
+
+    <div class="page-title">
+        <span class="eyebrow">DISCOVER YOUR FAVORITES</span>
+        <h1>Katalog Produk</h1>
+        <p>Pilih produk kecantikan yang sesuai kebutuhanmu.</p>
+    </div>
+
+    <section class="catalog-toolbar">
+
+        <label class="search-box">
+            <span>⌕</span>
+            <input type="search" id="searchInput"
+                   placeholder="Cari nama produk...">
+        </label>
+
+        <select id="categoryFilter">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Skincare">Skincare</option>
+            <option value="Makeup">Makeup</option>
+            <option value="Parfum">Parfum</option>
+            <option value="Bodycare">Body Care</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="default">Urutkan: Default</option>
+            <option value="low">Harga Terendah</option>
+            <option value="high">Harga Tertinggi</option>
+            <option value="name">Nama A-Z</option>
+        </select>
+
+    </section>
+
+    <p class="result-info" id="resultInfo"></p>
+
+    <section class="product-grid catalog-grid"
+             id="productList" aria-live="polite">
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a class="logo" href="index.html">Glow<span>Beauty</span>.</a>
+        <p>© 2026 GlowBeauty Store.</p>
+        <a href="keranjang.html">Lihat Keranjang →</a>
+    </div>
+</footer>
+
+</body>
+</html>
